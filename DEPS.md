@@ -62,16 +62,18 @@ docker build -f docker/Dockerfile.verify -t qwm-verify:bookworm .
 # 2. Native build on Linux host with libxcb*-dev
 make all
 
-# 3. One-click full engineering verification (static, sanitizers, unit, Frama-C WP/Eva, CBMC, fuzzers)
+# 3. One-click full engineering verification (phase0, framac, cbmc, static, unit, fuzz, e2e)
 ./scripts/check.sh all
 
 # 4. Granular checks
 ./scripts/check.sh phase0     # Phase 0 positive & negative counterexample gate
-./scripts/check.sh static     # GCC -fanalyzer + cppcheck
-./scripts/check.sh unit       # Unit tests under ASan + UBSan
 ./scripts/check.sh framac     # Frama-C WP (deductive) + Eva (RTE)
 ./scripts/check.sh cbmc       # CBMC bounded model checking
+./scripts/check.sh static     # GCC -fanalyzer + cppcheck
+./scripts/check.sh unit       # Unit tests under ASan + UBSan
 ./scripts/check.sh fuzz       # libFuzzer corpus & bounded fuzz runs
 ./scripts/check.sh e2e        # Live headless X11 end-to-end 6-capability suite
-./scripts/check.sh bench      # 6-dimension 3-way benchmark suite
+
+# 5. Benchmarks (run ONLY after correctness gates pass)
+./bench/run_all_benchmarks.sh
 ```

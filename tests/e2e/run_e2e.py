@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -25,6 +26,89 @@ SNAP_APP = os.path.join(ROOT, "build", "stateful_snap_app")
 GTK_APP = os.path.join(ROOT, "tests", "e2e", "apps", "test_gtk_a11y_app.py")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 OUT_JSON = os.path.join(ROOT, "build", "e2e", "results.json")
+
+EXPECTED_CAPABILITIES = (
+    "cap1_idle_and_takeover",
+    "cap2_capture_and_mpx",
+    "cap3_act_and_wait_settle",
+    "cap4_privacy_redaction",
+    "cap5_semantic_anchors",
+    "cap6_snapshot_branch",
+)
+
+NON_PASS_FLAGS = (
+    "placeholder",
+    "stub",
+    "partial",
+    "blocked",
+    "unsupported",
+    "skipped",
+)
+
+
+def evaluate_e2e_report(report):
+    """
+    Strictly evaluate an E2E report against all 6 expected capabilities.
+    Missing, placeholder/stub, partial, blocked, unsupported, skipped, or
+    non-PASS capabilities MUST NOT yield overall passed=True.
+    Per-capability results and reasons are preserved in the returned report.
+    """
+    capabilities = report.get("capabilities")
+    if not isinstance(capabilities, dict):
+        capabilities = {}
+        report["capabilities"] = capabilities
+
+    missing = []
+    non_passing = {}
+
+    for cap in EXPECTED_CAPABILITIES:
+        if cap not in capabilities or not isinstance(capabilities[cap], dict):
+            missing.append(cap)
+            non_passing[cap] = {
+                "verdict": "MISSING",
+                "reason": f"Expected capability '{cap}' missing from E2E report",
+            }
+            continue
+
+        entry = capabilities[cap]
+        verdict = entry.get("verdict")
+        flagged_non_pass = [k for k in NON_PASS_FLAGS if entry.get(k) is True]
+        reason = (
+            entry.get("reason")
+            or entry.get("detail")
+            or entry.get("missing_requirement")
+            or ""
+        )
+
+        if verdict != "PASS":
+            non_passing[cap] = {
+                "verdict": verdict if verdict is not None else "MISSING_VERDICT",
+                "reason": reason or f"Capability '{cap}' verdict is '{verdict}', not 'PASS'",
+            }
+        elif flagged_non_pass:
+            non_passing[cap] = {
+                "verdict": "INVALID_PASS_WITH_GAP_FLAG",
+                "reason": reason
+                or f"Capability '{cap}' marked PASS despite non-pass flag(s): {', '.join(flagged_non_pass)}",
+            }
+
+    # Also ensure any unexpected extra capability entry that did not pass cannot be ignored
+    for cap, entry in capabilities.items():
+        if cap in EXPECTED_CAPABILITIES:
+            continue
+        if not isinstance(entry, dict) or entry.get("verdict") != "PASS":
+            non_passing[cap] = {
+                "verdict": entry.get("verdict") if isinstance(entry, dict) else "INVALID",
+                "reason": f"Additional capability '{cap}' did not pass",
+            }
+
+    passed = len(missing) == 0 and len(non_passing) == 0 and not report.get("error")
+    report["expected_capabilities"] = list(EXPECTED_CAPABILITIES)
+    report["missing_capabilities"] = missing
+    report["non_passing_capabilities"] = non_passing
+    report["passed"] = passed
+    report["verdict"] = "PASS" if passed else "FAIL"
+    return report
 
 
 def run_cli(sock, *args, check=True):
@@ -209,14 +293,21 @@ def main():
         with urllib.request.urlopen(req_offer, timeout=3) as r:
             tk_offer = json.loads(r.read().decode())
         assert tk_offer["status"] == "ready"
+        tk_transport = str(tk_offer.get("transport", ""))
+        tk_has_real_webrtc = (
+            bool(tk_offer.get("sdp"))
+            and "stub" not in tk_transport.lower()
+            and "placeholder" not in tk_transport.lower()
+        )
         _, tk_stop = run_cli(human_sock, "takeover-stop")
         assert tk_stop["active"] == 0
         # Verify Agent CANNOT start takeover
         rc_ag_tk, _ = run_cli(agent_sock, "takeover-start", check=False)
         assert rc_ag_tk != 0
 
-        report["capabilities"]["cap1_idle_and_takeover"] = {
-            "verdict": "PASS",
+        cap1 = {
+            "verdict": "PASS" if tk_has_real_webrtc else "PARTIAL_STUB",
+            "idle_and_lifecycle_passed": True,
             "static_idle_3s_qwm_ctxt_switches": static_idle_ctxt_delta,
             "static_idle_3s_qwm_cpu_ticks": static_cpu_ticks,
             "static_idle_3s_epoll_delta_incl_rpc": static_epoll_delta,
@@ -225,8 +316,19 @@ def main():
             "anim_3s_qwm_damage_delta": anim_qwm_damage_delta,
             "anim_3s_qwm_frames_delta": anim_qwm_frames_delta,
             "takeover_started_stopped": True,
+            "takeover_raw_frame_ok": True,
+            "takeover_webrtc_transport": tk_transport,
+            "takeover_webrtc_sdp_answer_present": bool(tk_offer.get("sdp")),
             "agent_takeover_denied": True,
         }
+        if not tk_has_real_webrtc:
+            cap1["stub"] = True
+            cap1["reason"] = (
+                f"Human takeover /webrtc/offer returned signaling stub "
+                f"(transport={tk_transport!r}, sdp_answer={bool(tk_offer.get('sdp'))}); "
+                f"zero-idle wakeups, takeover lifecycle, HTTP /frame.ppm, and agent denial passed."
+            )
+        report["capabilities"]["cap1_idle_and_takeover"] = cap1
         kill_proc(p_anim)
         kill_proc(p_static)
 
@@ -564,28 +666,45 @@ def main():
                 rc_br, br_rep = run_cli(policy_sock, "snapshot-branch", "--base", "delta1", "--id", "branchA", check=False)
                 cap6["branch"] = br_rep
                 cap6["verdict"] = "PASS" if (rc_rst == 0 and rst_rep.get("restored_pid", 0) > 0 and rc_br == 0) else "PARTIAL_CRIU"
+                if cap6["verdict"] != "PASS":
+                    cap6["partial"] = True
+                    cap6["reason"] = "CRIU dump succeeded, but restore or speculative branch did not complete cleanly."
             else:
                 try:
                     os.kill(app_pid, signal.SIGTERM)
                 except Exception:
                     pass
                 cap6["verdict"] = "CRIU_UNSUPPORTED_USE_KVM"
+                cap6["unsupported"] = True
                 cap6["detail"] = "CRIU 3.17.1 incompatible with Linux 7.2 vDSO; use scripts/qwm-kvm-snapshot.py QEMU/KVM MicroVM backend."
+                cap6["reason"] = cap6["detail"]
         else:
             cap6["verdict"] = "BLOCKED_ENV"
-            cap6["missing_requirement"] = "CAP_CHECKPOINT_RESTORE / CAP_SYS_ADMIN (run container with --privileged for CRIU)"
+            cap6["blocked"] = True
+            cap6["missing_requirement"] = "CAP_CHECKPOINT_RESTORE / CAP_SYS_ADMIN (CRIU probe unavailable in unprivileged environment)"
+            cap6["reason"] = cap6["missing_requirement"]
 
         report["capabilities"]["cap6_snapshot_branch"] = cap6
-        report["passed"] = all(
-            v.get("verdict") == "PASS"
-            for k, v in report["capabilities"].items()
-            if k != "cap6_snapshot_branch"
-        )
+        evaluate_e2e_report(report)
         with open(OUT_JSON, "w") as f:
             json.dump(report, f, indent=2)
         print(json.dumps(report, indent=2))
         if not report["passed"]:
+            print(
+                f"[E2E] FAIL: passed=False; missing={report['missing_capabilities']}; "
+                f"non_passing={json.dumps(report['non_passing_capabilities'])}",
+                file=sys.stderr,
+            )
             sys.exit(1)
+
+    except Exception as exc:
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        evaluate_e2e_report(report)
+        with open(OUT_JSON, "w") as f:
+            json.dump(report, f, indent=2)
+        print(json.dumps(report, indent=2))
+        traceback.print_exc(file=sys.stderr)
+        sys.exit(1)
 
     finally:
         for p in procs:
@@ -597,4 +716,17 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--evaluate-json":
+        with open(sys.argv[2], "r") as f:
+            loaded = json.load(f)
+        evaluated = evaluate_e2e_report(loaded)
+        print(json.dumps(evaluated, indent=2))
+        if not evaluated["passed"]:
+            print(
+                f"[E2E] FAIL: passed=False; missing={evaluated['missing_capabilities']}; "
+                f"non_passing={json.dumps(evaluated['non_passing_capabilities'])}",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        sys.exit(0)
     main()
