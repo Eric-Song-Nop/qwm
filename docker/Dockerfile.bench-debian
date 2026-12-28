@@ -24,7 +24,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb \
     xserver-xorg-core \
     xserver-xorg-video-dummy \
-    xserver-xorg-input-void \
     openbox \
     xfce4 \
     xfce4-terminal \

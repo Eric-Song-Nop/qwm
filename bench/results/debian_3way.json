@@ -1,0 +1,428 @@
+{
+  "environment": "qwm-bench:debian (Debian 12 Bookworm, glibc 2.36)",
+  "resolution": "1280x720x24",
+  "fonts": "fonts-dejavu-core",
+  "versions": {
+    "os": [
+      "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"",
+      "NAME=\"Debian GNU/Linux\"",
+      "VERSION_ID=\"12\""
+    ],
+    "kernel": "7.2.14-arch1-1",
+    "cpu": "model name\t: AMD Ryzen 7 7840HS with Radeon 780M Graphics",
+    "xorg": "X.Org X Server 1.21.1.7",
+    "openbox": "Openbox 3.6.1",
+    "xfce4": "xfce4-session: Cannot open display: .",
+    "qwmd_elf_bytes": 86888,
+    "qwmd_stripped_elf_bytes": 73032,
+    "qwm_cli_elf_bytes": 36504
+  },
+  "dim1_and_dim3_memory_and_idle": {
+    "debian_xorg_xfce": {
+      "stack": "debian_xorg_xfce",
+      "process_count": 11,
+      "full_stack_pss_kib": 184914,
+      "full_stack_uss_kib": 127980,
+      "full_stack_pss_mib": 180.58,
+      "full_stack_uss_mib": 124.98,
+      "projected_64gib_density_sessions": 362,
+      "idle_soak_s": 60.0,
+      "idle_total_cpu_ms": 80.0,
+      "idle_total_vol_ctxt": 713,
+      "idle_total_nonvol_ctxt": 8,
+      "idle_total_wakeups": 721,
+      "processes": [
+        {
+          "pid": 88,
+          "comm": "Xorg",
+          "threads": 2,
+          "pss_kib": 64749,
+          "uss_kib": 46920
+        },
+        {
+          "pid": 92,
+          "comm": "dbus-daemon",
+          "threads": 1,
+          "pss_kib": 1090,
+          "uss_kib": 660
+        },
+        {
+          "pid": 93,
+          "comm": "xfce4-session",
+          "threads": 4,
+          "pss_kib": 40103,
+          "uss_kib": 21244
+        },
+        {
+          "pid": 115,
+          "comm": "xfwm4",
+          "threads": 3,
+          "pss_kib": 10612,
+          "uss_kib": 7944
+        },
+        {
+          "pid": 123,
+          "comm": "xfsettingsd",
+          "threads": 3,
+          "pss_kib": 8418,
+          "uss_kib": 6168
+        },
+        {
+          "pid": 126,
+          "comm": "xfce4-panel",
+          "threads": 4,
+          "pss_kib": 11121,
+          "uss_kib": 8108
+        },
+        {
+          "pid": 130,
+          "comm": "Thunar",
+          "threads": 4,
+          "pss_kib": 7560,
+          "uss_kib": 5748
+        },
+        {
+          "pid": 139,
+          "comm": "xfdesktop",
+          "threads": 4,
+          "pss_kib": 15453,
+          "uss_kib": 12496
+        },
+        {
+          "pid": 151,
+          "comm": "panel-6-systray",
+          "threads": 4,
+          "pss_kib": 7201,
+          "uss_kib": 5368
+        },
+        {
+          "pid": 152,
+          "comm": "panel-8-pulseau",
+          "threads": 3,
+          "pss_kib": 10652,
+          "uss_kib": 7804
+        },
+        {
+          "pid": 157,
+          "comm": "panel-14-action",
+          "threads": 3,
+          "pss_kib": 7955,
+          "uss_kib": 5520
+        }
+      ],
+      "idle_per_process": [
+        {
+          "pid": 88,
+          "comm": "Xorg",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 17,
+          "nonvol_ctxt": 2
+        },
+        {
+          "pid": 92,
+          "comm": "dbus-daemon",
+          "cpu_ms": 10.0,
+          "vol_ctxt": 60,
+          "nonvol_ctxt": 2
+        },
+        {
+          "pid": 93,
+          "comm": "xfce4-session",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 6,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 115,
+          "comm": "xfwm4",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 5,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 123,
+          "comm": "xfsettingsd",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 1,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 126,
+          "comm": "xfce4-panel",
+          "cpu_ms": 10.0,
+          "vol_ctxt": 9,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 130,
+          "comm": "Thunar",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 1,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 139,
+          "comm": "xfdesktop",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 14,
+          "nonvol_ctxt": 1
+        },
+        {
+          "pid": 151,
+          "comm": "panel-6-systray",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 1,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 152,
+          "comm": "panel-8-pulseau",
+          "cpu_ms": 60.0,
+          "vol_ctxt": 598,
+          "nonvol_ctxt": 3
+        },
+        {
+          "pid": 157,
+          "comm": "panel-14-action",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 1,
+          "nonvol_ctxt": 0
+        }
+      ]
+    },
+    "debian_xvfb_openbox": {
+      "stack": "debian_xvfb_openbox",
+      "process_count": 2,
+      "full_stack_pss_kib": 77510,
+      "full_stack_uss_kib": 72348,
+      "full_stack_pss_mib": 75.693,
+      "full_stack_uss_mib": 70.652,
+      "projected_64gib_density_sessions": 865,
+      "idle_soak_s": 60.0,
+      "idle_total_cpu_ms": 0.0,
+      "idle_total_vol_ctxt": 0,
+      "idle_total_nonvol_ctxt": 0,
+      "idle_total_wakeups": 0,
+      "processes": [
+        {
+          "pid": 184,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 61398,
+          "uss_kib": 58976
+        },
+        {
+          "pid": 187,
+          "comm": "openbox",
+          "threads": 1,
+          "pss_kib": 16112,
+          "uss_kib": 13372
+        }
+      ],
+      "idle_per_process": [
+        {
+          "pid": 184,
+          "comm": "Xvfb",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 0,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 187,
+          "comm": "openbox",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 0,
+          "nonvol_ctxt": 0
+        }
+      ]
+    },
+    "debian_xvfb_qwm": {
+      "stack": "debian_xvfb_qwm",
+      "process_count": 2,
+      "full_stack_pss_kib": 62968,
+      "full_stack_uss_kib": 61268,
+      "full_stack_pss_mib": 61.492,
+      "full_stack_uss_mib": 59.832,
+      "projected_64gib_density_sessions": 1065,
+      "idle_soak_s": 60.0,
+      "idle_total_cpu_ms": 0.0,
+      "idle_total_vol_ctxt": 0,
+      "idle_total_nonvol_ctxt": 0,
+      "idle_total_wakeups": 0,
+      "processes": [
+        {
+          "pid": 202,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 61608,
+          "uss_kib": 60544
+        },
+        {
+          "pid": 205,
+          "comm": "qwmd",
+          "threads": 1,
+          "pss_kib": 1360,
+          "uss_kib": 724
+        }
+      ],
+      "idle_per_process": [
+        {
+          "pid": 202,
+          "comm": "Xvfb",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 0,
+          "nonvol_ctxt": 0
+        },
+        {
+          "pid": 205,
+          "comm": "qwmd",
+          "cpu_ms": 0.0,
+          "vol_ctxt": 0,
+          "nonvol_ctxt": 0
+        }
+      ]
+    }
+  },
+  "dim2_startup_first_frame": {
+    "samples": 10,
+    "qwm_cold_sandbox_to_first_frame_ms": {
+      "raw": [
+        43.534,
+        46.19,
+        41.359,
+        44.106,
+        43.372,
+        45.705,
+        41.888,
+        42.113,
+        44.466,
+        46.153
+      ],
+      "p50": 43.534,
+      "p99": 46.19,
+      "mean": 43.889
+    },
+    "qwm_app_spawn_to_first_frame_ms": {
+      "raw": [
+        3.336,
+        3.619,
+        2.603,
+        3.658,
+        3.306,
+        2.761,
+        3.389,
+        3.583,
+        3.393,
+        3.3
+      ],
+      "p50": 3.336,
+      "p99": 3.658,
+      "mean": 3.295
+    },
+    "openbox_cold_sandbox_to_window_ready_ms": {
+      "raw": [
+        72.349,
+        60.747,
+        58.894,
+        60.441,
+        61.473,
+        58.116,
+        61.517,
+        61.496,
+        60.566,
+        59.547
+      ],
+      "p50": 60.566,
+      "p99": 72.349,
+      "mean": 61.515
+    }
+  },
+  "dim4_input_to_changed_frame": {
+    "samples": 30,
+    "window_size": "640x480x32",
+    "cli_input_to_changed_frame_ms": {
+      "p50": 0.856,
+      "p99": 2.59,
+      "mean": 0.953,
+      "raw": [
+        2.59,
+        1.103,
+        1.291,
+        1.576,
+        1.462,
+        0.714,
+        0.827,
+        0.874,
+        0.786,
+        1.005,
+        0.787,
+        0.932,
+        0.856,
+        1.056,
+        0.869,
+        0.888,
+        1.022,
+        0.799,
+        0.706,
+        0.955,
+        0.725,
+        0.811,
+        0.529,
+        0.575,
+        0.827,
+        0.681,
+        0.876,
+        0.767,
+        0.88,
+        0.834
+      ]
+    },
+    "daemon_first_damage_ms": {
+      "p50": 0.047,
+      "p99": 0.322,
+      "mean": 0.056
+    },
+    "settle_with_30ms_quiet_total_ms": {
+      "p50": 30.207,
+      "p99": 30.346,
+      "mean": 30.219
+    },
+    "libqwm_c_client_input_to_read_changed_frame_ms": {
+      "samples": 30,
+      "input_to_changed_frame_p50_ms": 0.885,
+      "input_to_changed_frame_p99_ms": 1.7,
+      "input_to_changed_frame_mean_ms": 1.028,
+      "first_damage_p50_ms": 0.104,
+      "settle_30ms_total_p50_ms": 32.546,
+      "settle_30ms_total_p99_ms": 33.647
+    }
+  },
+  "dim6_four_window_forms": {
+    "runs": 5,
+    "serial_ms": {
+      "raw": [
+        337.29,
+        339.46,
+        340.8,
+        339.12,
+        338.57
+      ],
+      "mean": 339.05,
+      "p50": 339.12
+    },
+    "parallel_ms": {
+      "raw": [
+        87.32,
+        96.89,
+        86.6,
+        86.95,
+        86.76
+      ],
+      "mean": 88.9,
+      "p50": 86.95
+    },
+    "serial_accuracy": "5/5 (100%)",
+    "parallel_accuracy": "5/5 (100%)",
+    "speedup_ratio": 3.814
+  }
+}

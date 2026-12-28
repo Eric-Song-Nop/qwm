@@ -1,0 +1,59 @@
+{
+  "backend": "qemu-kvm-microvm",
+  "samples": 5,
+  "guest_ram_mib": 192,
+  "kernel": "/usr/lib/modules/7.2.14-arch1-1/vmlinuz",
+  "cold_boot_ms_mean": 634.96,
+  "incr_snapshot_save_ms": {
+    "p50": 49.13,
+    "p99": 49.77,
+    "mean": 48.28,
+    "raw": [
+      49.14,
+      49.02,
+      49.77,
+      44.33,
+      49.13
+    ]
+  },
+  "incremental_delta_mib": {
+    "p50": 1.56,
+    "p99": 1.58,
+    "mean": 1.375,
+    "raw": [
+      1.564,
+      1.561,
+      1.578,
+      0.609,
+      1.565
+    ]
+  },
+  "restore_to_interactive_ms": {
+    "p50": 265.45,
+    "p99": 308.26,
+    "mean": 270.29,
+    "raw": [
+      308.26,
+      287.66,
+      265.45,
+      246.74,
+      243.34
+    ]
+  },
+  "branch_isolation_verified": true,
+  "external_rollback_boundary": {
+    "rolled_back_and_isolated": [
+      "guest_ram",
+      "vcpu_registers",
+      "process_state",
+      "qcow2_cow_overlay_disk"
+    ],
+    "not_rolled_back_outside_sandbox": [
+      "external_network_rpcs_if_egress_enabled",
+      "external_databases",
+      "wall_clock_time"
+    ],
+    "mitigation": "speculative branches run with -nic none and private qcow2 backing overlays"
+  },
+  "criu_note": "CRIU 3.17.1 in Debian 12 fails kerndat_vdso_fill_symtable on host Linux 7.2.14 vDSO; measured via real QEMU/KVM MicroVM backend instead."
+}

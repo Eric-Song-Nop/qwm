@@ -1,0 +1,99 @@
+{
+  "environment": "qwm-x11-env:alpine (Alpine 3.20.10, musl libc)",
+  "resolution": "1280x720x24",
+  "note": "Existing prebuilt image uses Alpine 3.20 + musl + Xvfb 21.1.14 (no Xorg dummy driver or full xfce4-panel); compared against Debian 12 + glibc 2.36 + Xorg/XFCE4.18.",
+  "stacks": {
+    "alpine_xvfb_openbox": {
+      "stack": "alpine_xvfb_openbox",
+      "process_count": 2,
+      "full_stack_pss_mib": 23.533,
+      "full_stack_uss_mib": 21.824,
+      "projected_64gib_density_sessions": 2784,
+      "processes": [
+        {
+          "pid": 7,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 10123,
+          "uss_kib": 9448
+        },
+        {
+          "pid": 9,
+          "comm": "openbox",
+          "threads": 2,
+          "pss_kib": 13975,
+          "uss_kib": 12900
+        }
+      ]
+    },
+    "alpine_xvfb_only_base": {
+      "stack": "alpine_xvfb_only_base",
+      "process_count": 1,
+      "full_stack_pss_mib": 9.814,
+      "full_stack_uss_mib": 9.48,
+      "projected_64gib_density_sessions": 6677,
+      "processes": [
+        {
+          "pid": 12,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 10050,
+          "uss_kib": 9708
+        }
+      ]
+    },
+    "alpine_xvfb_xfwm4": {
+      "stack": "alpine_xvfb_xfwm4",
+      "process_count": 3,
+      "full_stack_pss_mib": 32.48,
+      "full_stack_uss_mib": 29.367,
+      "projected_64gib_density_sessions": 2017,
+      "processes": [
+        {
+          "pid": 14,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 15705,
+          "uss_kib": 14884
+        },
+        {
+          "pid": 16,
+          "comm": "dbus-daemon",
+          "threads": 1,
+          "pss_kib": 292,
+          "uss_kib": 80
+        },
+        {
+          "pid": 17,
+          "comm": "xfwm4",
+          "threads": 5,
+          "pss_kib": 17263,
+          "uss_kib": 15108
+        }
+      ]
+    },
+    "alpine_xvfb_qwm": {
+      "stack": "alpine_xvfb_qwm",
+      "process_count": 2,
+      "full_stack_pss_mib": 10.457,
+      "full_stack_uss_mib": 9.836,
+      "projected_64gib_density_sessions": 6267,
+      "processes": [
+        {
+          "pid": 22,
+          "comm": "Xvfb",
+          "threads": 1,
+          "pss_kib": 9834,
+          "uss_kib": 9480
+        },
+        {
+          "pid": 24,
+          "comm": "qwmd",
+          "threads": 1,
+          "pss_kib": 874,
+          "uss_kib": 592
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+dimension,metric,debian_xorg_xfce,debian_xvfb_openbox,debian_xvfb_qwm,alpine_xvfb_qwm,target,category
+Dim1_Memory,Full_Stack_PSS_MiB,180.58,75.693,61.492,10.457,10-15 MiB,measured
+Dim1_Memory,Full_Stack_USS_MiB,124.98,70.652,59.832,9.836,-,measured
+Dim1_Memory,qwmd_Only_PSS_KiB,N/A,N/A,1360,874,-,measured
+Dim1_Memory,qwmd_Only_USS_KiB,N/A,N/A,724,592,-,measured
+Dim1_Memory,Process_Count,11,2,2,2,-,measured
+Dim1_Memory,Projected_64GiB_Density,362,865,1065,6267,4000-6500,derived
+Dim2_Startup,Cold_Sandbox_First_Frame_P50_ms,N/A,60.566,43.534,N/A,30-60 ms,measured
+Dim2_Startup,Warm_App_First_Frame_P50_ms,N/A,N/A,3.336,N/A,30-60 ms,measured
+Dim3_Idle60s,Full_Stack_Idle_CPU_ms,80.0,0.0,0.0,N/A,~0 ms,measured
+Dim3_Idle60s,Full_Stack_Idle_Wakeups,721,0,0,N/A,~0,measured
+Dim4_Latency,C_Client_Changed_Frame_P50_ms,N/A,N/A,0.885,N/A,2-5 ms,measured
+Dim4_Latency,C_Client_Changed_Frame_P99_ms,N/A,N/A,1.7,N/A,2-5 ms,measured
+Dim4_Latency,Settle_With_30ms_Quiet_P50_ms,N/A,N/A,32.546,N/A,~32-35 ms,measured
+Dim5_Snapshot,KVM_Incremental_Delta_MiB_P50,N/A,N/A,1.56,N/A,few MiB,measured
+Dim5_Snapshot,KVM_Restore_Interactive_ms_P50,N/A,N/A,265.45,N/A,tens of ms,measured_gap_explained
+Dim6_Parallel,4Win_Form_Serial_Mean_ms,N/A,N/A,339.05,N/A,-,measured
+Dim6_Parallel,4Win_Form_Parallel_Mean_ms,N/A,N/A,88.9,N/A,-,measured
+Dim6_Parallel,4Win_Form_Accuracy,N/A,N/A,5/5 (100%),N/A,100%,measured
+Dim6_Parallel,4Win_Form_Speedup_Ratio,N/A,N/A,3.814,N/A,~4.0x,measured

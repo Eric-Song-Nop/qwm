@@ -30,3 +30,5 @@ core.[0-9]*
 fuzz/corpus-runtime/
 fuzz/crashes-runtime/
 bench/tmp/
+__pycache__/
+*.pyc
