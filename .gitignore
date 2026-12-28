@@ -8,6 +8,7 @@
 
 # Build & verification outputs
 build/
+build-*/
 *.o
 *.a
 *.so
@@ -18,8 +19,8 @@ build/
 *.profraw
 *.profdata
 vgcore.*
-core
-core.*
+/core
+core.[0-9]*
 
 # Local runtime artifacts
 /tmp/

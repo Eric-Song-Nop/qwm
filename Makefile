@@ -40,7 +40,7 @@ $(BUILD_DIR)/qwmd: $(CORE_SRCS) $(SYS_SRCS) $(X11_SRCS) $(EXT_SRCS) $(DAEMON_SRC
 		echo "Phase 0 placeholder: daemon sources not yet implemented"; \
 	fi
 
-$(BUILD_DIR)/libqwm.a: $(CORE_SRCS) $(CLIENT_SRCS) | $(BUILD_DIR)
+$(BUILD_DIR)/libqwm.a: $(CORE_SRCS) $(SYS_SRCS) $(CLIENT_SRCS) | $(BUILD_DIR)
 	@if [ -n "$(CLIENT_SRCS)" ]; then \
 		mkdir -p $(BUILD_DIR)/client_objs; \
 		for f in $^; do \

@@ -44,7 +44,13 @@ case "${CMD}" in
         run_in_verify_env "bash fuzz/run_fuzz.sh"
         ;;
     e2e)
-        run_in_verify_env "bash tests/e2e/run_e2e.sh"
+        if in_container; then
+            bash tests/e2e/run_e2e.sh
+        else
+            docker run --rm --privileged \
+                -v "${ROOT_DIR}:/workspace" -w /workspace \
+                "${IMAGE}" bash tests/e2e/run_e2e.sh
+        fi
         ;;
     all)
         run_in_verify_env "bash verify/phase0/run_phase0.sh"
