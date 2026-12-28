@@ -1,0 +1,77 @@
+# Reproducible Verification, Build, Fuzzing & Headless X11 Container for qwm
+# Base: Debian Bookworm (12)
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    build-essential \
+    gcc \
+    clang \
+    libclang-rt-14-dev \
+    llvm \
+    pkg-config \
+    cppcheck \
+    frama-c-base \
+    why3 \
+    z3 \
+    cvc4 \
+    cvc5 \
+    libxcb1-dev \
+    libxcb-composite0-dev \
+    libxcb-damage0-dev \
+    libxcb-shm0-dev \
+    libxcb-xfixes0-dev \
+    libxcb-xinput-dev \
+    libxcb-xtest0-dev \
+    libxcb-sync-dev \
+    libxcb-icccm4-dev \
+    libxcb-ewmh-dev \
+    libxcb-keysyms1-dev \
+    libxcb-image0-dev \
+    libxcb-randr0-dev \
+    libdbus-1-dev \
+    xvfb \
+    x11-utils \
+    xdotool \
+    xinput \
+    dbus \
+    at-spi2-core \
+    criu \
+    procps \
+    python3 \
+    python3-dbus \
+    python3-gi \
+    gir1.2-atspi-2.0 \
+    gir1.2-gtk-3.0 \
+    fonts-dejavu-core \
+    iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install CBMC 6.11.0 (prebuilt Ubuntu 22.04 .deb compatible with Debian 12 glibc 2.36)
+RUN curl -fsSL -o /tmp/cbmc.deb \
+      https://github.com/diffblue/cbmc/releases/download/cbmc-6.11.0/ubuntu-22.04-cbmc-6.11.0-Linux.deb \
+    && dpkg -i /tmp/cbmc.deb || apt-get update && apt-get install -fy --no-install-recommends \
+    && rm -f /tmp/cbmc.deb && rm -rf /var/lib/apt/lists/*
+
+# Configure Why3 to detect installed SMT provers (Z3, CVC4, CVC5)
+RUN why3 config detect
+
+# Record exact installed tool versions for auditability
+RUN { \
+      echo "=== Tool Versions ==="; \
+      gcc --version | head -n 1; \
+      clang --version | head -n 1; \
+      cppcheck --version; \
+      frama-c -version; \
+      why3 --version; \
+      z3 --version; \
+      cvc5 --version | head -n 1; \
+      cbmc --version; \
+      criu --version | head -n 1; \
+      Xvfb -help 2>&1 | head -n 1 || true; \
+    } > /etc/qwm-toolchain-versions.txt && cat /etc/qwm-toolchain-versions.txt
+
+WORKDIR /workspace

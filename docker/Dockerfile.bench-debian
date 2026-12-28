@@ -1,0 +1,45 @@
+# Reproducible Benchmark Comparison Container (Debian 12: Xorg+XFCE vs Xvfb+Openbox vs Headless X11+qwm)
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    build-essential \
+    pkg-config \
+    libxcb1-dev \
+    libxcb-composite0-dev \
+    libxcb-damage0-dev \
+    libxcb-shm0-dev \
+    libxcb-xfixes0-dev \
+    libxcb-xinput-dev \
+    libxcb-xtest0-dev \
+    libxcb-sync-dev \
+    libxcb-icccm4-dev \
+    libxcb-ewmh-dev \
+    libxcb-keysyms1-dev \
+    libxcb-image0-dev \
+    libxcb-randr0-dev \
+    libdbus-1-dev \
+    xvfb \
+    xserver-xorg-core \
+    xserver-xorg-video-dummy \
+    xserver-xorg-input-void \
+    openbox \
+    xfce4 \
+    xfce4-terminal \
+    dbus-x11 \
+    at-spi2-core \
+    x11-utils \
+    xdotool \
+    xinput \
+    fonts-dejavu-core \
+    procps \
+    psmisc \
+    criu \
+    python3 \
+    python3-gi \
+    gir1.2-gtk-3.0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
